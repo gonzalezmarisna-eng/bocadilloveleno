@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bocadillo Veleño - Delicia Tradicional Colombiana</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f5f0;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(to right, #8B0000, #A52A2A);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: #FFD700;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1541519489976-ba816c6066e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #8B0000;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #A52A2A;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Secciones */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #8B0000;
+            font-size: 36px;
+        }
+        
+        /* Sobre el producto */
+        .about {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Características */
+        .features {
+            background-color: #f9f5f0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: #8B0000;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #8B0000;
+        }
+        
+        /* Productos */
+        .products {
+            background-color: white;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: #f9f5f0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: #8B0000;
+        }
+        
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #8B0000;
+            margin: 10px 0;
+        }
+        
+        /* Plan de Marketing Digital */
+        .marketing-plan {
+            background-color: #f9f5f0;
+        }
+        
+        .marketing-content {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .marketing-section {
+            margin-bottom: 50px;
+        }
+        
+        .marketing-subtitle {
+            color: #8B0000;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #FFD700;
+        }
+        
+        .marketing-list {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .marketing-list li {
+            margin-bottom: 10px;
+        }
+        
+        .dafo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .dafo-card {
+            background: #f9f5f0;
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 5px solid #8B0000;
+        }
+        
+        .dafo-card h4 {
+            color: #8B0000;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .objective-card {
+            background: #f9f5f0;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .objective-card h4 {
+            color: #8B0000;
+            margin-bottom: 15px;
+        }
+        
+        .tactics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .tactic-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .tactic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .tactic-card h4 {
+            color: #8B0000;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .tactic-stage {
+            display: inline-block;
+            background: #8B0000;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        /* Testimonios */
+        .testimonials {
+            background-color: #f9f5f0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Contacto */
+        .contact {
+            background-color: white;
+        }
+        
+        .contact-content {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .contact-info, .contact-form {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: #8B0000;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-detail i {
+            margin-right: 10px;
+            color: #8B0000;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: #FFD700;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #FFD700;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #555;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: #8B0000;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .about-content, .contact-content {
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .marketing-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgZmlsbD0iIzhCMDAwMCIvPjx0ZXh0IHg9IjEyOCIgeT0iMTQwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNGRkYiPkJWPC90ZXh0Pjwvc3ZnPg==" alt="Bocadillo Veleño">
+                    Bocadillo Veleño
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#sobre">Sobre el Producto</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#marketing">Plan de Marketing</a></li>
+                        <li><a href="#testimonios">Testimonios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Auténtico Bocadillo Veleño</h1>
+                <p>Disfruta del sabor tradicional colombiano en cada bocado. Hecho con guayaba natural y endulzado con panela, nuestro bocadillo veleño es una experiencia única que te transportará a los sabores de la tierra cafetera.</p>
+                <a href="#productos" class="btn">Comprar Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre el Producto -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <h2 class="section-title">Sobre el Bocadillo Veleño</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>El Bocadillo Veleño es un dulce tradicional colombiano originario del municipio de Vélez, en el departamento de Santander. Con más de 100 años de historia, este manjar se ha convertido en un símbolo de la gastronomía colombiana.</p>
+                    <p>Nuestro bocadillo se elabora artesanalmente con guayaba madura seleccionada y panela pura, sin conservantes ni colorantes artificiales. Cada pieza es cuidadosamente preparada para mantener el sabor auténtico que ha deleitado a generaciones.</p>
+                    <p>El proceso tradicional incluye la cocción lenta de la pulpa de guayaba con panela, el moldeado manual y el empaque en hojas de bijao, que le confieren un aroma y sabor únicos.</p>
+                    <a href="#contacto" class="btn">Más Información</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1598373182131-90d31063f6c8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Bocadillo Veleño tradicional">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Características -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">¿Por Qué Elegir Nuestro Bocadillo?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🍃</div>
+                    <h3>100% Natural</h3>
+                    <p>Elaborado con ingredientes completamente naturales, sin conservantes ni aditivos artificiales.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🍳</div>
+                    <h3>Artesanal</h3>
+                    <p>Preparado siguiendo recetas tradicionales transmitidas por generaciones de maestros dulceros.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Calidad Premium</h3>
+                    <p>Seleccionamos las mejores guayabas y panela para garantizar un sabor y textura excepcionales.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Envío Nacional</h3>
+                    <p>Llevamos el auténtico sabor de Vélez a todo Colombia con nuestro servicio de envío a domicilio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="products" id="productos">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="bocadillo.jpg" alt="Bocadillo Veleño Clásico">
+                    </div>
+                    <div class="product-info">
+                        <h3>Bocadillo Clásico</h3>
+                        <p>El tradicional bocadillo veleño, con su textura suave y sabor equilibrado entre dulce y ácido en vuelto en hoja.</p>
+                        <div class="product-price">$8.000</div>
+                        <a href="#contacto" class="btn">Comprar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="bocadilloyqueso.jpg" alt="Bocadillo Veleño con Queso">
+                    </div>
+                    <div class="product-info">
+                        <h3>Bocadillo con Queso</h3>
+                        <p>La combinación perfecta: nuestro bocadillo acompañado de queso costeño.</p>
+                        <div class="product-price">$12.000</div>
+                        <a href="#contacto" class="btn">Comprar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="surtidos.png" alt="Caja Regalo Bocadillo Veleño">
+                    </div>
+                    <div class="product-info">
+                        <h3>Surtidos</h3>
+                        <p>Ideal para obsequiar: incluye 9 unidades de bocadillo surtido con sabores como coco, cafe entre otros </p>
+                        <div class="product-price">$8.000</div>
+                        <a href="#contacto" class="btn">Comprar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan de Marketing Digital -->
+    <section class="marketing-plan" id="marketing">
+        <div class="container">
+            <h2 class="section-title">Plan de Marketing Digital: Bocadillo Veleño</h2>
+            <div class="marketing-content">
+                <!-- 1. Análisis de la Situación Actual -->
+                <div class="marketing-section">
+                    <h3 class="marketing-subtitle">1. Análisis de la Situación Actual</h3>
+                    
+                    <h4>Análisis Interno (DAFO - Fortalezas y Debilidades):</h4>
+                    <p><strong>Producto:</strong> Bocadillo Veleño. Un dulce tradicional colombiano hecho a base de guayaba y panela, con Denominación de Origen.</p>
+                    
+                    <div class="dafo-grid">
+                        <div class="dafo-card">
+                            <h4>Fortalezas</h4>
+                            <ul class="marketing-list">
+                                <li>Sabor y Calidad Únicos</li>
+                                <li>Denominación de Origen</li>
+                                <li>Historia y Tradición</li>
+                                <li>Versatilidad</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="dafo-card">
+                            <h4>Debilidades</h4>
+                            <ul class="marketing-list">
+                                <li>Alcance de Mercado Limitado</li>
+                                <li>Presencia Digital Débil</li>
+                                <li>Posicionamiento como "Producto de Abuelos"</li>
+                                <li>Logística de Envíos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h4>Análisis Externo (DAFO - Oportunidades y Amenazas):</h4>
+                    
+                    <div class="dafo-grid">
+                        <div class="dafo-card">
+                            <h4>Oportunidades</h4>
+                            <ul class="marketing-list">
+                                <li>Turismo y Colombianos en el Exterior</li>
+                                <li>Tendencia por lo Artesanal y Auténtico</li>
+                                <li>E-commerce en Crecimiento</li>
+                                <li>Gastronomía Fusión</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="dafo-card">
+                            <h4>Amenazas</h4>
+                            <ul class="marketing-list">
+                                <li>Competencia de Dulces Industriales</li>
+                                <li>Imitaciones</li>
+                                <li>Barreras de Logística</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2. Definición de Objetivos -->
+                <div class="marketing-section">
+                    <h3 class="marketing-subtitle">2. Definición de Objetivos</h3>
+                    
+                    <h4>A. Objetivos del Negocio (SMART):</h4>
+                    <div class="objectives-grid">
+                        <div class="objective-card">
+                            <h4>Ventas</h4>
+                            <p>Incrementar las ventas online en un 25% en los próximos 12 meses</p>
+                        </div>
+                        
+                        <div class="objective-card">
+                            <h4>Expansión</h4>
+                            <p>Expandir la distribución a 5 nuevos departamentos de Colombia</p>
+                        </div>
+                        
+                        <div class="objective-card">
+                            <h4>Posicionamiento</h4>
+                            <p>Posicionar la marca "Bocadillo Veleño" como sinónimo de calidad y tradición</p>
+                        </div>
+                    </div>
+                    
+                    <h4>B. Objetivos del Plan de Marketing Digital (SMART):</h4>
+                    <div class="objectives-grid">
+                        <div class="objective-card">
+                            <h4>Conocimiento de Marca</h4>
+                            <p>Aumentar el tráfico orgánico al blog en un 40% y alcanzar 5,000 seguidores en Instagram en 6 meses</p>
+                        </div>
+                        
+                        <div class="objective-card">
+                            <h4>Leads y Ventas</h4>
+                            <p>Captar 1,000 suscriptores a la newsletter en el primer año</p>
+                        </div>
+                        
+                        <div class="objective-card">
+                            <h4>Compromiso (Engagement)</h4>
+                            <p>Lograr una tasa de engagement del 3% en redes sociales</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 3. Estrategias y Tácticas -->
+                <div class="marketing-section">
+                    <h3 class="marketing-subtitle">3. Estrategias y Tácticas</h3>
+                    
+                    <p><strong>Estrategia Principal:</strong> Marketing de Contenidos y Customer Journey.</p>
+                    
+                    <h4>Tácticas por Etapa del Cliente:</h4>
+                    
+                    <div class="tactics-grid">
+                        <div class="tactic-card">
+                            <span class="tactic-stage">CONOCIMIENTO</span>
+                            <h4>Content Marketing & SEO</h4>
+                            <p><strong>Canal:</strong> Blog, YouTube, Instagram Reels</p>
+                            <p><strong>Descripción:</strong> Crear contenido sobre la historia, el proceso artesanal y recetas.</p>
+                        </div>
+                        
+                        <div class="tactic-card">
+                            <span class="tactic-stage">CONSIDERACIÓN</span>
+                            <h4>Email Marketing (Lead Magnet)</h4>
+                            <p><strong>Canal:</strong> Newsletter</p>
+                            <p><strong>Descripción:</strong> Ofrecer un "Recetario Digital Gratuito" a cambio del correo.</p>
+                        </div>
+                        
+                        <div class="tactic-card">
+                            <span class="tactic-stage">DECISIÓN</span>
+                            <h4>E-commerce Optimizado</h4>
+                            <p><strong>Canal:</strong> Esta Página Web (Sección "Tienda Online")</p>
+                            <p><strong>Descripción:</strong> Proceso de compra simple vía WhatsApp o enlace externo.</p>
+                        </div>
+                        
+                        <div class="tactic-card">
+                            <span class="tactic-stage">FIDELIZACIÓN</span>
+                            <h4>Email Marketing Post-Compra</h4>
+                            <p><strong>Canal:</strong> Flujos automatizados de email</p>
+                            <p><strong>Descripción:</strong> Series de emails de agradecimiento y ofertas especiales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="testimonials" id="testimonios">
+        <div class="container">
+            <h2 class="section-title">Lo Que Dicen Nuestros Clientes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "El sabor auténtico del bocadillo veleño me transportó directamente a mi infancia en Santander. ¡Inigualable!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="María González">
+                        </div>
+                        <div>
+                            <h4>María González</h4>
+                            <p>Bogotá</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Compro regularmente para mi negocio y mis clientes siempre preguntan por este bocadillo. Calidad excepcional."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Carlos Rodríguez">
+                        </div>
+                        <div>
+                            <h4>Carlos Rodríguez</h4>
+                            <p>Medellín</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Envío a mis familiares en el exterior y siempre recibo comentarios sobre lo delicioso que es. ¡Orgullo colombiano!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/67.jpg" alt="Ana Martínez">
+                        </div>
+                        <div>
+                            <h4>Ana Martínez</h4>
+                            <p>Cali</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i>📍</i>
+                            <p>Vélez, Santander, Colombia</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i>📞</i>
+                            <p>+57 321 456 7890</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i>✉️</i>
+                            <p>info@bocadilloveleño.com</p>
+                        </div>
+                    </div>
+                    <h3>Síguenos en Redes Sociales</h3>
+                    <div class="social-links">
+                        <a href="#"><i>FB</i></a>
+                        <a href="#"><i>IG</i></a>
+                        <a href="#"><i>TW</i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Nombre</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Asunto</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Bocadillo Veleño</h3>
+                    <p>Dulce tradición colombiana desde 1920. Llevando el auténtico sabor de Vélez a todo el mundo.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#sobre">Sobre Nosotros</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#marketing">Plan de Marketing</a></li>
+                        <li><a href="#testimonios">Testimonios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Productos</h3>
+                    <ul>
+                        <li><a href="#">Bocadillo Clásico</a></li>
+                        <li><a href="#">Bocadillo con Queso</a></li>
+                        <li><a href="#">Cajas Regalo</a></li>
+                        <li><a href="#">Pedidos Corporativos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li>Vélez, Santander</li>
+                        <li>+57 321 456 7890</li>
+                        <li>info@bocadilloveleño.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Bocadillo Veleño. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
